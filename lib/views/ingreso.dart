@@ -113,7 +113,7 @@ class _IngresoState extends State<Ingreso> {
           content: Text(
             'El reconocimiento de voz no está disponible.',
           ),
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.error,
         ),
       );
 
@@ -134,6 +134,24 @@ class _IngresoState extends State<Ingreso> {
       escuchando = true;
       textoVoz = '';
     });
+
+    // El plugin de voz es una sola instancia para toda la app y
+    // initialize() solo guarda los avisos de la primera pantalla.
+    // Por eso esta pantalla los toma justo antes de escuchar.
+    _speech.statusListener = (status) {
+      if ((status == 'done' || status == 'notListening') && mounted) {
+        setState(() {
+          escuchando = false;
+        });
+      }
+    };
+    _speech.errorListener = (error) {
+      if (mounted) {
+        setState(() {
+          escuchando = false;
+        });
+      }
+    };
 
     await _speech.listen(
       localeId: 'es-PE',
@@ -375,11 +393,11 @@ class _IngresoState extends State<Ingreso> {
                               leading:
                               const CircleAvatar(
                                 backgroundColor:
-                                Color(0xFFEFF6FF),
+                                AppColors.primarySoft,
                                 child: Icon(
                                   Icons.inventory_2,
                                   color:
-                                  Colors.blue,
+                                  AppColors.primary,
                                 ),
                               ),
                               title: Text(
@@ -435,7 +453,7 @@ class _IngresoState extends State<Ingreso> {
           content: Text(
             'Debes seleccionar un producto.',
           ),
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.error,
         ),
       );
 
@@ -453,7 +471,7 @@ class _IngresoState extends State<Ingreso> {
           content: Text(
             'Ingresa una cantidad válida.',
           ),
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.error,
         ),
       );
 
@@ -473,7 +491,7 @@ class _IngresoState extends State<Ingreso> {
           content: Text(
             'No se encontró el usuario que inició sesión.',
           ),
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.error,
         ),
       );
 
@@ -502,7 +520,7 @@ class _IngresoState extends State<Ingreso> {
           content: Text(
             'No se pudo registrar el ingreso.',
           ),
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.error,
         ),
       );
 
@@ -618,7 +636,7 @@ class _IngresoState extends State<Ingreso> {
               const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color:
-                const Color(0xFFEFF6FF),
+                AppColors.primarySoft,
                 borderRadius:
                 BorderRadius.circular(15),
               ),
@@ -642,7 +660,7 @@ class _IngresoState extends State<Ingreso> {
                     style: TextStyle(
                       fontWeight:
                       FontWeight.bold,
-                      color: Colors.blue,
+                      color: AppColors.primary,
                     ),
                   ),
                 ],
@@ -678,7 +696,7 @@ class _IngresoState extends State<Ingreso> {
                 ElevatedButton.styleFrom(
                   backgroundColor:
                   escuchando
-                      ? Colors.red
+                      ? AppColors.error
                       : AppColors.ingreso,
                   foregroundColor:
                   AppColors.white,
@@ -774,14 +792,14 @@ class _IngresoState extends State<Ingreso> {
                 BorderRadius.circular(15),
                 border: Border.all(
                   color:
-                  Colors.grey.shade300,
+                  AppColors.inputBorder,
                 ),
               ),
               child: Row(
                 children: [
                   const Icon(
                     Icons.inventory_2,
-                    color: Colors.blue,
+                    color: AppColors.primary,
                   ),
 
                   const SizedBox(width: 12),
@@ -799,8 +817,8 @@ class _IngresoState extends State<Ingreso> {
                             color:
                             productoSeleccionado ==
                                 null
-                                ? Colors.grey
-                                : Colors.black,
+                                ? AppColors.textSecondary
+                                : AppColors.textPrimary,
                             fontWeight:
                             productoSeleccionado ==
                                 null
@@ -828,7 +846,7 @@ class _IngresoState extends State<Ingreso> {
                     const Icon(
                       Icons.search,
                     ),
-                    color: Colors.orange,
+                    color: AppColors.warning,
                     tooltip:
                     'Buscar producto',
                   ),
@@ -853,7 +871,7 @@ class _IngresoState extends State<Ingreso> {
                 decoration:
                 BoxDecoration(
                   color:
-                  const Color(0xFFEFF6FF),
+                  AppColors.primarySoft,
                   borderRadius:
                   BorderRadius.circular(15),
                 ),
@@ -866,7 +884,7 @@ class _IngresoState extends State<Ingreso> {
                     fontWeight:
                     FontWeight.bold,
                     color:
-                    Color(0xFF1E40AF),
+                    AppColors.primaryDark,
                   ),
                 ),
               ),

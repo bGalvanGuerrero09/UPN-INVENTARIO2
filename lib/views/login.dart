@@ -125,130 +125,193 @@ class _LoginState extends State<Login> {
 
   @override
   Widget build(BuildContext context) {
+    final cargando = _viewModel.isLoading;
+
     return Scaffold(
-      body: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(25),
-          child: Column(
-            children: [
-              // =========================
-              // LOGO
-              // =========================
-              Container(
-                width: 90,
-                height: 90,
-                decoration: BoxDecoration(
-                  color: AppColors.primary,
-                  borderRadius: BorderRadius.circular(25),
-                ),
-                child: const Icon(
-                  Icons.inventory_2,
-                  color: AppColors.white,
-                  size: 45,
-                ),
-              ),
-
-              const SizedBox(height: 25),
-
-              // =========================
-              // TÍTULO
-              // =========================
-              const Text(
-                'Bienvenido',
-                style: AppTextStyles.title,
-              ),
-
-              const SizedBox(height: 8),
-
-              const Text(
-                'Sistema de Inventario',
-                style: AppTextStyles.subtitle,
-              ),
-
-              const SizedBox(height: 35),
-
-              // =========================
-              // USUARIO
-              // =========================
-              TextField(
-                controller: usuarioController,
-                enabled: !_viewModel.isLoading,
-                decoration: const InputDecoration(
-                  labelText: 'Usuario',
-                  hintText: 'Ingrese su usuario',
-                  prefixIcon: Icon(Icons.person),
-                ),
-              ),
-
-              const SizedBox(height: 20),
-
-              // =========================
-              // CONTRASEÑA
-              // =========================
-              TextField(
-                controller: claveController,
-                enabled: !_viewModel.isLoading,
-                obscureText: ocultarClave,
-                decoration: InputDecoration(
-                  labelText: 'Contraseña',
-                  hintText: 'Ingrese su contraseña',
-                  prefixIcon: const Icon(
-                    Icons.lock,
-                  ),
-                  suffixIcon: IconButton(
-                    icon: Icon(
-                      ocultarClave
-                          ? Icons.visibility_off
-                          : Icons.visibility,
-                    ),
-                    onPressed: () {
-                      setState(() {
-                        ocultarClave = !ocultarClave;
-                      });
-                    },
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 30),
-
-              // =========================
-              // BOTÓN ENTRAR
-              // =========================
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: _viewModel.isLoading
-                      ? null
-                      : iniciarSesion,
-                  child: _viewModel.isLoading
-                      ? const SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: CircularProgressIndicator(
-                      color: Colors.white,
-                      strokeWidth: 2,
-                    ),
-                  )
-                      : const Text(
-                    'ENTRAR',
-                    style: AppTextStyles.button,
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 25),
-
-              // =========================
-              // PIE DE PÁGINA
-              // =========================
-              const Text(
-                '© 2026 Sistema de Inventario',
-                style: AppTextStyles.small,
-              ),
-            ],
+      backgroundColor: AppColors.background,
+      body: Stack(
+        children: [
+          // =========================
+          // FONDO DECORATIVO
+          // =========================
+          Positioned(
+            top: -140,
+            right: -100,
+            child: _CirculoDecorativo(
+              tamano: 340,
+              color: AppColors.primary.withValues(alpha: 0.10),
+            ),
           ),
-        ),
+          Positioned(
+            bottom: -120,
+            left: -120,
+            child: _CirculoDecorativo(
+              tamano: 300,
+              color: AppColors.ingreso.withValues(alpha: 0.08),
+            ),
+          ),
+
+          // =========================
+          // CONTENIDO
+          // =========================
+          SafeArea(
+            child: Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 32,
+                ),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 420),
+                  child: Column(
+                    children: [
+                      // ----- Logo -----
+                      Container(
+                        width: 76,
+                        height: 76,
+                        decoration: BoxDecoration(
+                          gradient: AppColors.primaryGradient,
+                          borderRadius: BorderRadius.circular(24),
+                          boxShadow: [
+                            BoxShadow(
+                              color: AppColors.primary.withValues(alpha: 0.35),
+                              blurRadius: 24,
+                              offset: const Offset(0, 10),
+                            ),
+                          ],
+                        ),
+                        child: const Icon(
+                          Icons.inventory_2_rounded,
+                          color: AppColors.white,
+                          size: 38,
+                        ),
+                      ),
+
+                      const SizedBox(height: 24),
+
+                      // ----- Título -----
+                      const Text(
+                        'Bienvenido',
+                        style: AppTextStyles.title,
+                      ),
+                      const SizedBox(height: 6),
+                      const Text(
+                        'Ingresa para gestionar tu inventario',
+                        textAlign: TextAlign.center,
+                        style: AppTextStyles.subtitle,
+                      ),
+
+                      const SizedBox(height: 28),
+
+                      // ----- Tarjeta del formulario -----
+                      Container(
+                        padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
+                        decoration: BoxDecoration(
+                          color: AppColors.surface,
+                          borderRadius: BorderRadius.circular(24),
+                          border: Border.all(color: AppColors.border),
+                          boxShadow: AppColors.cardShadow,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            const Text('Usuario', style: AppTextStyles.label),
+                            const SizedBox(height: 8),
+                            TextField(
+                              controller: usuarioController,
+                              enabled: !cargando,
+                              textInputAction: TextInputAction.next,
+                              textCapitalization: TextCapitalization.characters,
+                              decoration: const InputDecoration(
+                                hintText: 'Tu código de usuario',
+                                prefixIcon: Icon(Icons.person_outline_rounded),
+                              ),
+                            ),
+
+                            const SizedBox(height: 18),
+
+                            const Text('Contraseña', style: AppTextStyles.label),
+                            const SizedBox(height: 8),
+                            TextField(
+                              controller: claveController,
+                              enabled: !cargando,
+                              obscureText: ocultarClave,
+                              textInputAction: TextInputAction.done,
+                              onSubmitted: (_) {
+                                if (!cargando) iniciarSesion();
+                              },
+                              decoration: InputDecoration(
+                                hintText: 'Tu contraseña',
+                                prefixIcon: const Icon(Icons.lock_outline_rounded),
+                                suffixIcon: IconButton(
+                                  tooltip: ocultarClave
+                                      ? 'Mostrar contraseña'
+                                      : 'Ocultar contraseña',
+                                  icon: Icon(
+                                    ocultarClave
+                                        ? Icons.visibility_off_outlined
+                                        : Icons.visibility_outlined,
+                                  ),
+                                  onPressed: () {
+                                    setState(() {
+                                      ocultarClave = !ocultarClave;
+                                    });
+                                  },
+                                ),
+                              ),
+                            ),
+
+                            const SizedBox(height: 26),
+
+                            // ----- Botón -----
+                            SizedBox(
+                              height: 54,
+                              child: ElevatedButton(
+                                onPressed: cargando ? null : iniciarSesion,
+                                child: cargando
+                                    ? const SizedBox(
+                                        width: 22,
+                                        height: 22,
+                                        child: CircularProgressIndicator(
+                                          color: Colors.white,
+                                          strokeWidth: 2.4,
+                                        ),
+                                      )
+                                    : const Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          Text(
+                                            'Ingresar',
+                                            style: AppTextStyles.button,
+                                          ),
+                                          SizedBox(width: 8),
+                                          Icon(
+                                            Icons.arrow_forward_rounded,
+                                            size: 20,
+                                          ),
+                                        ],
+                                      ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+
+                      const SizedBox(height: 28),
+
+                      // ----- Pie -----
+                      const Text(
+                        '© 2026 Sistema de Inventario',
+                        style: AppTextStyles.small,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -266,5 +329,31 @@ class _LoginState extends State<Login> {
     claveController.dispose();
 
     super.dispose();
+  }
+}
+
+// =========================
+// CÍRCULO DECORATIVO DE FONDO
+// =========================
+
+class _CirculoDecorativo extends StatelessWidget {
+  final double tamano;
+  final Color color;
+
+  const _CirculoDecorativo({
+    required this.tamano,
+    required this.color,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: tamano,
+      height: tamano,
+      decoration: BoxDecoration(
+        color: color,
+        shape: BoxShape.circle,
+      ),
+    );
   }
 }

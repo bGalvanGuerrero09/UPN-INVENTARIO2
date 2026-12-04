@@ -265,13 +265,13 @@ class _NuevoProductoState extends State<NuevoProducto> {
                   width: 90,
                   height: 90,
                   decoration: BoxDecoration(
-                    color: Colors.green
+                    color: AppColors.success
                         .withOpacity(0.12),
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
                     Icons.check_circle,
-                    color: Colors.green,
+                    color: AppColors.success,
                     size: 70,
                   ),
                 ),
@@ -290,7 +290,7 @@ class _NuevoProductoState extends State<NuevoProducto> {
                     fontSize: 24,
                     fontWeight:
                     FontWeight.bold,
-                    color: Colors.green,
+                    color: AppColors.success,
                   ),
                 ),
 
@@ -302,7 +302,7 @@ class _NuevoProductoState extends State<NuevoProducto> {
                   TextAlign.center,
                   style: TextStyle(
                     fontSize: 16,
-                    color: Colors.black54,
+                    color: AppColors.textSecondary,
                   ),
                 ),
 
@@ -318,7 +318,7 @@ class _NuevoProductoState extends State<NuevoProducto> {
                   const EdgeInsets.all(18),
                   decoration: BoxDecoration(
                     color:
-                    Colors.grey.shade100,
+                    AppColors.surfaceMuted,
                     borderRadius:
                     BorderRadius.circular(15),
                   ),
@@ -382,7 +382,7 @@ class _NuevoProductoState extends State<NuevoProducto> {
                     style:
                     ElevatedButton.styleFrom(
                       backgroundColor:
-                      Colors.green,
+                      AppColors.success,
                       foregroundColor:
                       Colors.white,
                       shape:
@@ -453,12 +453,10 @@ class _NuevoProductoState extends State<NuevoProducto> {
 
     return Scaffold(
       appBar: AppBar(
-        title:
-        const Text('Nuevo Producto'),
-        backgroundColor:
-        AppColors.primary,
-        foregroundColor:
-        Colors.white,
+        title: const Text(
+          'Nuevo producto',
+          style: AppTextStyles.appBarTitle,
+        ),
       ),
 
       body: cargando

@@ -79,7 +79,7 @@ class _BuscarState extends State<Buscar> {
           content: Text(
             'No se pudieron cargar los productos: $e',
           ),
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.error,
         ),
       );
     }
@@ -140,7 +140,7 @@ class _BuscarState extends State<Buscar> {
           content: Text(
             'El reconocimiento de voz no está disponible.',
           ),
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.error,
         ),
       );
 
@@ -162,6 +162,24 @@ class _BuscarState extends State<Buscar> {
     setState(() {
       escuchando = true;
     });
+
+    // El plugin de voz es una sola instancia para toda la app y
+    // initialize() solo guarda los avisos de la primera pantalla.
+    // Por eso esta pantalla los toma justo antes de escuchar.
+    _speech.statusListener = (status) {
+      if ((status == 'done' || status == 'notListening') && mounted) {
+        setState(() {
+          escuchando = false;
+        });
+      }
+    };
+    _speech.errorListener = (error) {
+      if (mounted) {
+        setState(() {
+          escuchando = false;
+        });
+      }
+    };
 
     await _speech.listen(
       localeId: 'es-PE',
@@ -378,7 +396,7 @@ class _BuscarState extends State<Buscar> {
                             : Icons.mic_none,
                       ),
                       color: escuchando
-                          ? Colors.red
+                          ? AppColors.error
                           : AppColors.primary,
                     ),
                   ],
@@ -391,7 +409,7 @@ class _BuscarState extends State<Buscar> {
                   borderRadius:
                   BorderRadius.circular(15),
                   borderSide: BorderSide(
-                    color: Colors.grey.shade300,
+                    color: AppColors.inputBorder,
                   ),
                 ),
 
@@ -400,7 +418,7 @@ class _BuscarState extends State<Buscar> {
                   borderRadius:
                   BorderRadius.circular(15),
                   borderSide: BorderSide(
-                    color: Colors.grey.shade300,
+                    color: AppColors.inputBorder,
                   ),
                 ),
 
@@ -429,7 +447,7 @@ class _BuscarState extends State<Buscar> {
                 padding:
                 const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: Colors.red.shade50,
+                  color: AppColors.errorSoft,
                   borderRadius:
                   BorderRadius.circular(12),
                 ),
@@ -437,13 +455,13 @@ class _BuscarState extends State<Buscar> {
                   children: [
                     Icon(
                       Icons.mic,
-                      color: Colors.red,
+                      color: AppColors.error,
                     ),
                     SizedBox(width: 10),
                     Text(
                       'Escuchando...',
                       style: TextStyle(
-                        color: Colors.red,
+                        color: AppColors.error,
                         fontWeight:
                         FontWeight.bold,
                       ),
@@ -485,7 +503,7 @@ class _BuscarState extends State<Buscar> {
                     Icon(
                       Icons.search_off,
                       size: 60,
-                      color: Colors.grey,
+                      color: AppColors.textSecondary,
                     ),
                     SizedBox(height: 15),
                     Text(
@@ -569,7 +587,7 @@ class _ProductoCard extends StatelessWidget {
                 decoration:
                 BoxDecoration(
                   color:
-                  Colors.blue.shade50,
+                  AppColors.primarySoft,
                   borderRadius:
                   BorderRadius.circular(12),
                 ),
@@ -648,7 +666,7 @@ class _ProductoCard extends StatelessWidget {
 
               const Icon(
                 Icons.chevron_right,
-                color: Colors.grey,
+                color: AppColors.textSecondary,
               ),
             ],
           ),

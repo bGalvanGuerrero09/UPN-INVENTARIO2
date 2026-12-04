@@ -76,7 +76,7 @@ class _MovimientosState
           content: Text(
             'Error al cargar los movimientos: $e',
           ),
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.error,
         ),
       );
     }
@@ -289,11 +289,11 @@ class _MovimientosState
         vertical: 12,
       ),
       decoration: BoxDecoration(
-        color: Colors.blue.shade50,
+        color: AppColors.primarySoft,
         borderRadius:
         BorderRadius.circular(12),
         border: Border.all(
-          color: Colors.blue.shade200,
+          color: AppColors.primarySoftBorder,
         ),
       ),
       child: Row(
@@ -303,7 +303,7 @@ class _MovimientosState
             const EdgeInsets.all(10),
             decoration: BoxDecoration(
               color:
-              Colors.blue.shade100,
+              AppColors.primarySoft,
               borderRadius:
               BorderRadius.circular(
                 10,
@@ -312,7 +312,7 @@ class _MovimientosState
             child: Icon(
               Icons.inventory_2,
               color:
-              Colors.blue.shade700,
+              AppColors.primaryDark,
             ),
           ),
 
@@ -328,7 +328,7 @@ class _MovimientosState
                   style: TextStyle(
                     fontSize: 12,
                     color:
-                    Colors.blue.shade700,
+                    AppColors.primaryDark,
                     fontWeight:
                     FontWeight.bold,
                   ),
@@ -359,7 +359,7 @@ class _MovimientosState
               fontWeight:
               FontWeight.bold,
               color:
-              Colors.blue.shade700,
+              AppColors.primaryDark,
             ),
           ),
 
@@ -370,7 +370,7 @@ class _MovimientosState
             style: TextStyle(
               fontSize: 12,
               color:
-              Colors.grey.shade700,
+              AppColors.textSecondary,
             ),
           ),
         ],
@@ -750,8 +750,7 @@ class _MovimientosState
                       TextOverflow
                           .ellipsis,
                       style: TextStyle(
-                        color: Colors
-                            .grey.shade600,
+                        color: AppColors.textSecondary,
                         fontSize: 11,
                       ),
                     ),
@@ -766,8 +765,7 @@ class _MovimientosState
                           Icons
                               .person_outline,
                           size: 13,
-                          color: Colors
-                              .grey.shade600,
+                          color: AppColors.textSecondary,
                         ),
 
                         const SizedBox(
@@ -789,9 +787,7 @@ class _MovimientosState
                                 .ellipsis,
                             style:
                             TextStyle(
-                              color: Colors
-                                  .grey
-                                  .shade700,
+                              color: AppColors.textSecondary,
                               fontSize:
                               11,
                             ),
@@ -806,8 +802,7 @@ class _MovimientosState
                           Icons
                               .calendar_today,
                           size: 11,
-                          color: Colors
-                              .grey.shade600,
+                          color: AppColors.textSecondary,
                         ),
 
                         const SizedBox(
@@ -822,9 +817,7 @@ class _MovimientosState
                           ),
                           style:
                           TextStyle(
-                            color: Colors
-                                .grey
-                                .shade700,
+                            color: AppColors.textSecondary,
                             fontSize: 10,
                           ),
                         ),
@@ -893,7 +886,7 @@ class _MovimientosState
             Icons.history,
             size: 60,
             color:
-            Colors.grey.shade400,
+            AppColors.textMuted,
           ),
 
           const SizedBox(height: 12),
@@ -903,7 +896,7 @@ class _MovimientosState
               'No se encontraron movimientos',
               style: TextStyle(
                 color:
-                Colors.grey.shade600,
+                AppColors.textSecondary,
                 fontSize: 15,
                 fontWeight:
                 FontWeight.bold,
@@ -918,7 +911,7 @@ class _MovimientosState
               'Prueba cambiando los filtros.',
               style: TextStyle(
                 color:
-                Colors.grey.shade500,
+                AppColors.textMuted,
                 fontSize: 12,
               ),
             ),
@@ -973,7 +966,7 @@ class _DetalleItem
             titulo,
             style: TextStyle(
               color:
-              Colors.grey.shade600,
+              AppColors.textSecondary,
               fontSize: 12,
               fontWeight:
               FontWeight.bold,
@@ -1161,7 +1154,7 @@ class _ProductoSearchDelegate
                 decoration:
                 BoxDecoration(
                   color:
-                  Colors.blue.shade50,
+                  AppColors.primarySoft,
                   borderRadius:
                   BorderRadius
                       .circular(10),
@@ -1169,8 +1162,7 @@ class _ProductoSearchDelegate
                 child: Text(
                   'Stock: ${producto.stock}',
                   style: TextStyle(
-                    color: Colors
-                        .blue.shade700,
+                    color: AppColors.primaryDark,
                     fontSize: 11,
                     fontWeight:
                     FontWeight.bold,
@@ -1185,7 +1177,7 @@ class _ProductoSearchDelegate
           trailing: seleccionado
               ? const Icon(
             Icons.check,
-            color: Colors.green,
+            color: AppColors.success,
           )
               : null,
           onTap: () {
@@ -1334,7 +1326,7 @@ class _UsuarioSearchDelegate
           trailing: seleccionado
               ? const Icon(
             Icons.check,
-            color: Colors.green,
+            color: AppColors.success,
           )
               : null,
           onTap: () {

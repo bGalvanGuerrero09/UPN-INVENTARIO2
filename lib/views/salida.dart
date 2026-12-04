@@ -123,7 +123,7 @@ class _SalidaState extends State<Salida> {
           content: Text(
             'El reconocimiento de voz no está disponible.',
           ),
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.salida,
         ),
       );
 
@@ -144,6 +144,24 @@ class _SalidaState extends State<Salida> {
       escuchando = true;
       textoVoz = '';
     });
+
+    // El plugin de voz es una sola instancia para toda la app y
+    // initialize() solo guarda los avisos de la primera pantalla.
+    // Por eso esta pantalla los toma justo antes de escuchar.
+    _speech.statusListener = (status) {
+      if ((status == 'done' || status == 'notListening') && mounted) {
+        setState(() {
+          escuchando = false;
+        });
+      }
+    };
+    _speech.errorListener = (error) {
+      if (mounted) {
+        setState(() {
+          escuchando = false;
+        });
+      }
+    };
 
     await _speech.listen(
       localeId: 'es-PE',
@@ -392,7 +410,7 @@ class _SalidaState extends State<Salida> {
                                   Icons
                                       .inventory_2,
                                   color:
-                                  Colors.red,
+                                  AppColors.salida,
                                 ),
                               ),
                               title: Text(
@@ -457,7 +475,7 @@ class _SalidaState extends State<Salida> {
           content: Text(
             'Debes seleccionar un producto.',
           ),
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.salida,
         ),
       );
 
@@ -481,7 +499,7 @@ class _SalidaState extends State<Salida> {
           content: Text(
             'Ingresa una cantidad válida.',
           ),
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.salida,
         ),
       );
 
@@ -501,7 +519,7 @@ class _SalidaState extends State<Salida> {
             'Stock insuficiente.\n'
                 'Stock actual: ${productoSeleccionado.stock}',
           ),
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.salida,
         ),
       );
 
@@ -522,7 +540,7 @@ class _SalidaState extends State<Salida> {
           content: Text(
             'No se encontró el usuario que inició sesión.',
           ),
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.salida,
         ),
       );
 
@@ -555,7 +573,7 @@ class _SalidaState extends State<Salida> {
           content: Text(
             'No se pudo registrar la salida.',
           ),
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.salida,
         ),
       );
 
@@ -711,7 +729,7 @@ class _SalidaState extends State<Salida> {
                     style: TextStyle(
                       fontWeight:
                       FontWeight.bold,
-                      color: Colors.red,
+                      color: AppColors.salida,
                     ),
                   ),
                 ],
@@ -748,7 +766,7 @@ class _SalidaState extends State<Salida> {
                     .styleFrom(
                   backgroundColor:
                   escuchando
-                      ? Colors.red
+                      ? AppColors.salida
                       : AppColors
                       .salida,
                   foregroundColor:
@@ -857,15 +875,14 @@ class _SalidaState extends State<Salida> {
                 ),
                 border: Border.all(
                   color:
-                  Colors.grey
-                      .shade300,
+                  AppColors.inputBorder,
                 ),
               ),
               child: Row(
                 children: [
                   const Icon(
                     Icons.inventory_2,
-                    color: Colors.red,
+                    color: AppColors.salida,
                   ),
 
                   const SizedBox(
@@ -886,10 +903,8 @@ class _SalidaState extends State<Salida> {
                             color:
                             productoSeleccionado ==
                                 null
-                                ? Colors
-                                .grey
-                                : Colors
-                                .black,
+                                ? AppColors.textSecondary
+                                : AppColors.textPrimary,
                             fontWeight:
                             productoSeleccionado ==
                                 null
@@ -919,7 +934,7 @@ class _SalidaState extends State<Salida> {
                     icon: const Icon(
                       Icons.search,
                     ),
-                    color: Colors.orange,
+                    color: AppColors.warning,
                     tooltip:
                     'Buscar producto',
                   ),

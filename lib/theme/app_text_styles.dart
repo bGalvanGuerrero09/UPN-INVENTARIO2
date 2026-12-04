@@ -1,14 +1,23 @@
 import 'package:flutter/material.dart';
 
+import 'app_colors.dart';
+
+// =============================================================
+// ESTILOS DE TEXTO
+// Jerarquía clara: títulos compactos con letra ajustada,
+// textos secundarios en gris frío.
+// =============================================================
+
 class AppTextStyles {
   // =====================================================
-  // APP BAR
+  // APP BAR (la barra ahora es clara, el texto oscuro)
   // =====================================================
 
   static const TextStyle appBarTitle = TextStyle(
-    fontSize: 20,
-    fontWeight: FontWeight.bold,
-    color: Colors.white,
+    fontSize: 18,
+    fontWeight: FontWeight.w700,
+    letterSpacing: -0.2,
+    color: AppColors.textPrimary,
   );
 
   // =====================================================
@@ -17,8 +26,10 @@ class AppTextStyles {
 
   static const TextStyle title = TextStyle(
     fontSize: 26,
-    fontWeight: FontWeight.bold,
-    color: Color(0xFF111827),
+    fontWeight: FontWeight.w800,
+    letterSpacing: -0.6,
+    height: 1.2,
+    color: AppColors.textPrimary,
   );
 
   // =====================================================
@@ -27,7 +38,8 @@ class AppTextStyles {
 
   static const TextStyle subtitle = TextStyle(
     fontSize: 15,
-    color: Color(0xFF6B7280),
+    height: 1.4,
+    color: AppColors.textSecondary,
   );
 
   // =====================================================
@@ -35,9 +47,10 @@ class AppTextStyles {
   // =====================================================
 
   static const TextStyle sectionTitle = TextStyle(
-    fontSize: 18,
-    fontWeight: FontWeight.bold,
-    color: Color(0xFF111827),
+    fontSize: 16,
+    fontWeight: FontWeight.w700,
+    letterSpacing: -0.2,
+    color: AppColors.textPrimary,
   );
 
   // =====================================================
@@ -45,9 +58,9 @@ class AppTextStyles {
   // =====================================================
 
   static const TextStyle label = TextStyle(
-    fontSize: 16,
-    fontWeight: FontWeight.bold,
-    color: Color(0xFF111827),
+    fontSize: 15,
+    fontWeight: FontWeight.w600,
+    color: AppColors.textPrimary,
   );
 
   // =====================================================
@@ -55,8 +68,9 @@ class AppTextStyles {
   // =====================================================
 
   static const TextStyle button = TextStyle(
-    fontSize: 16,
-    fontWeight: FontWeight.bold,
+    fontSize: 15,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 0.2,
     color: Colors.white,
   );
 
@@ -65,8 +79,8 @@ class AppTextStyles {
   // =====================================================
 
   static const TextStyle menuButton = TextStyle(
-    fontSize: 18,
-    fontWeight: FontWeight.bold,
+    fontSize: 17,
+    fontWeight: FontWeight.w600,
     color: Colors.white,
   );
 
@@ -76,7 +90,8 @@ class AppTextStyles {
 
   static const TextStyle small = TextStyle(
     fontSize: 12,
-    color: Color(0xFF6B7280),
+    height: 1.35,
+    color: AppColors.textSecondary,
   );
 
   // =====================================================
@@ -85,7 +100,7 @@ class AppTextStyles {
 
   static const TextStyle error = TextStyle(
     fontSize: 14,
-    color: Color(0xFFDC2626),
+    color: AppColors.error,
     fontWeight: FontWeight.w500,
   );
 
@@ -95,7 +110,7 @@ class AppTextStyles {
 
   static const TextStyle success = TextStyle(
     fontSize: 14,
-    color: Color(0xFF16A34A),
+    color: AppColors.success,
     fontWeight: FontWeight.w600,
   );
 
@@ -104,9 +119,10 @@ class AppTextStyles {
   // =====================================================
 
   static const TextStyle productName = TextStyle(
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: FontWeight.w600,
-    color: Color(0xFF111827),
+    letterSpacing: -0.1,
+    color: AppColors.textPrimary,
   );
 
   // =====================================================
@@ -115,7 +131,8 @@ class AppTextStyles {
 
   static const TextStyle body = TextStyle(
     fontSize: 14,
-    color: Color(0xFF6B7280),
+    height: 1.45,
+    color: AppColors.textSecondary,
   );
 
   // =====================================================
@@ -125,7 +142,7 @@ class AppTextStyles {
   static const TextStyle stockLabel = TextStyle(
     fontSize: 12,
     fontWeight: FontWeight.w500,
-    color: Color(0xFF6B7280),
+    color: AppColors.textSecondary,
   );
 
   // =====================================================
@@ -134,8 +151,8 @@ class AppTextStyles {
 
   static const TextStyle stockValue = TextStyle(
     fontSize: 18,
-    fontWeight: FontWeight.bold,
-    color: Color(0xFF2563EB),
+    fontWeight: FontWeight.w700,
+    color: AppColors.primary,
   );
 
   // =====================================================
@@ -143,8 +160,20 @@ class AppTextStyles {
   // =====================================================
 
   static const TextStyle dialogTitle = TextStyle(
-    fontSize: 20,
-    fontWeight: FontWeight.bold,
-    color: Color(0xFF111827),
+    fontSize: 19,
+    fontWeight: FontWeight.w700,
+    letterSpacing: -0.3,
+    color: AppColors.textPrimary,
+  );
+
+  // =====================================================
+  // INDICADORES (DASHBOARD)
+  // =====================================================
+
+  static const TextStyle metric = TextStyle(
+    fontSize: 26,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -0.8,
+    color: AppColors.textPrimary,
   );
 }
